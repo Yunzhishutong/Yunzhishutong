@@ -1,0 +1,9 @@
+{
+  "name": "generatePlan",
+  "version": "1.0.0",
+  "description": "生成提分规划，含每日全局调用上限",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "^4.0.1"
+  }
+}

@@ -1,0 +1,47 @@
+<view class="page">
+  <view class="source-bar {{isDemo ? 'source-demo' : 'source-ai'}}">
+    <text>{{sourceText}}</text>
+  </view>
+
+  <view class="card brief-card">
+    <text class="card-label">你的输入</text>
+    <text class="brief-text">{{inputBrief}}</text>
+  </view>
+
+  <block wx:if="{{hasStructured}}">
+    <view class="card summary-card">
+      <text class="card-label">一句话诊断</text>
+      <text class="summary-text">{{summary}}</text>
+    </view>
+
+    <view class="stage" wx:for="{{stages}}" wx:key="title">
+      <view class="stage-head">
+        <view class="stage-index"><text>{{index + 1}}</text></view>
+        <text class="stage-title">{{item.title}}</text>
+      </view>
+      <view class="stage-focus"><text>{{item.focus}}</text></view>
+      <view class="action" wx:for="{{item.actions}}" wx:for-item="action" wx:for-index="actionIndex" wx:key="*this">
+        <text class="action-dot">·</text>
+        <text class="action-text">{{action}}</text>
+      </view>
+    </view>
+
+    <view class="tip-card" wx:if="{{tip}}">
+      <text class="tip-text">{{tip}}</text>
+    </view>
+  </block>
+
+  <view class="card raw-card" wx:else>
+    <text class="card-label">模型原文</text>
+    <text class="raw-text">{{rawText}}</text>
+  </view>
+
+  <view class="footer-actions">
+    <button class="ghost-btn" bindtap="onBack">修改输入</button>
+    <button class="primary-btn" disabled="{{loading}}" bindtap="onRegenerate">{{loading ? '重新生成中…' : '重新生成'}}</button>
+  </view>
+
+  <view class="footnote">
+    <text>{{footnote}}</text>
+  </view>
+</view>

@@ -1,0 +1,60 @@
+<view class="page">
+  <view class="hero">
+    <text class="hero-title">AI 提分规划</text>
+    <text class="hero-sub">拍一张试卷，或说说薄弱的地方，生成一份能直接照着做的提分计划</text>
+  </view>
+
+  <view class="notice {{isReal ? 'notice-real' : ''}}">
+    <view class="notice-dot"></view>
+    <text class="notice-text">{{noticeText}}</text>
+  </view>
+
+  <view class="card">
+    <view class="tabs">
+      <view class="tab {{mode === 'paper' ? 'tab-active' : ''}}" data-mode="paper" bindtap="onModeChange">
+        <text>拍试卷 / 错题</text>
+      </view>
+      <view class="tab {{mode === 'weak' ? 'tab-active' : ''}}" data-mode="weak" bindtap="onModeChange">
+        <text>说薄弱环节</text>
+      </view>
+    </view>
+
+    <view class="images" wx:if="{{mode === 'paper'}}">
+      <view class="image-item" wx:for="{{images}}" wx:key="*this">
+        <image class="image-thumb" src="{{item}}" mode="aspectFill" data-src="{{item}}" bindtap="onPreviewImage"></image>
+        <view class="image-remove" data-index="{{index}}" catchtap="onRemoveImage"><text>×</text></view>
+      </view>
+      <view class="image-add" wx:if="{{images.length < maxImages}}" bindtap="onChooseImage">
+        <text class="image-add-plus">+</text>
+        <text class="image-add-text">试卷照片</text>
+      </view>
+    </view>
+
+    <textarea
+      class="input"
+      placeholder="{{placeholder}}"
+      placeholder-class="input-placeholder"
+      value="{{content}}"
+      maxlength="{{maxLength}}"
+      bindinput="onInput"
+      auto-height
+    ></textarea>
+
+    <view class="input-foot">
+      <text class="counter">{{contentLength}} / {{maxLength}}</text>
+      <text class="clear" bindtap="onClear">清空</text>
+    </view>
+  </view>
+
+  <view class="example" bindtap="onFillExample">
+    <text class="example-text">没想好怎么填？填入示例内容</text>
+  </view>
+
+  <button class="primary-btn {{loading ? 'btn-disabled' : ''}}" disabled="{{loading}}" bindtap="onSubmit">
+    {{loading ? '正在生成…' : '生成提分规划'}}
+  </button>
+
+  <view class="quota">
+    <text>{{quotaText}}</text>
+  </view>
+</view>

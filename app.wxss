@@ -1,0 +1,24 @@
+page {
+  --brand: #2F6BFF;
+  --brand-soft: #EAF1FF;
+  --bg: #F5F6F8;
+  --surface: #FFFFFF;
+  --text-primary: #1A1D24;
+  --text-secondary: #6B7280;
+  --text-hint: #9AA1AE;
+  --border: #E8EAEF;
+  --success: #1D9E75;
+  --warning-bg: #FFF6E5;
+  --warning-text: #8A5A00;
+  --radius: 12px;
+
+  background: var(--bg, #F5F6F8);
+  color: var(--text-primary, #1A1D24);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+view, text, textarea, button {
+  box-sizing: border-box;
+}
